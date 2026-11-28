@@ -1,0 +1,14 @@
+.git
+.gitignore
+.vscode
+.vscodeignore
+CHANGELOG.md
+tsconfig.json
+*.ts
+*.map
+.npm
+.npmrc
+.vsdocs
+.env
+*.log
+*.tmp

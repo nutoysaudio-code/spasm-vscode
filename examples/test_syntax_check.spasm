@@ -1,0 +1,137 @@
+// Test completo de resaltado de sintaxis SpASM
+// Este archivo debe mostrar diferentes colores para cada tipo de token
+
+// ============================================================
+// Comentarios
+// ============================================================
+
+// Comentario de línea simple
+
+/* 
+   Comentario de bloque 
+   múltiple líneas
+*/
+
+// ============================================================
+// Constantes y variables (dialecto intérprete)
+// ============================================================
+
+const PI = 3.14159;
+const E = 2.71828;
+const GREETING = "Hola Mundo";
+
+var counter = 0;
+var name = "SpASM";
+
+// ============================================================
+// Constantes omninum (solo intérprete)
+// ============================================================
+
+const PHI = 1.61803;
+const TAU = 6.28318;
+const OMEGA = UNKNOWN;
+const EPS = 0.0001;
+
+// ============================================================
+// Literales numéricos
+// ============================================================
+
+const DECIMAL = 42;
+const HEX = 0xFF;
+const OCTAL = 0755;
+const BINARY = 0b101010;
+const FLOAT = 3.14159;
+const SCIENTIFIC = 1.5e-10;
+const HEX_FLOAT = 0x1.0p0;
+
+// ============================================================
+// Strings y escapes
+// ============================================================
+
+const STR1 = "Hola\nMundo";
+const STR2 = "Tab\thel\t\tero";
+const STR3 = "Comilla \"y\\barra \\";
+const STR4 = 'Comilla simple';
+
+// ============================================================
+// Funciones
+// ============================================================
+
+func suma(a, b) {
+    return a + b;
+}
+
+func factorial(n) {
+    if (n <= 1) { 
+        return 1; 
+    }
+    return n * factorial(n - 1);
+}
+
+func demo_print() {
+    print("Demostración de impresión");
+    print_int(42);
+    print_float(3.14);
+}
+
+// ============================================================
+// Estructuras de control
+// ============================================================
+
+if (counter < 10) {
+    counter = counter + 1;
+} else {
+    counter = 0;
+}
+
+while (counter < 5) {
+    print_int(counter);
+    counter = counter + 1;
+}
+
+for (let i = 0; i < 10; i = i + 1) {
+    print_int(i);
+}
+
+select (counter) {
+    case 0: {
+        print("Cero");
+    }
+    case 1: {
+        print("Uno");
+    }
+    default: {
+        print("Otro valor");
+    }
+}
+
+// ============================================================
+// Buffers y recursos
+// ============================================================
+
+var buf = buffer<256>();
+print("Buffer creado");
+
+// ============================================================
+// Concurrencia
+// ============================================================
+
+spawn demo_print();
+join;
+
+// ============================================================
+// Operadores
+// ============================================================
+
+const RESULT = (10 + 5) * 2;
+const LOGICAL = true && false;
+const BITWISE = 0xFF & 0x0F;
+const SHIFT = 1 << 4;
+const REL = (10 > 5);
+
+// ============================================================
+// Final
+// ============================================================
+
+print("Test de sintaxis completado");
+end;

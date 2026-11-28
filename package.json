@@ -1,0 +1,115 @@
+{
+  "name": "spasm-vscode",
+  "displayName": "SpASM Multimedia Language",
+  "description": "Syntax highlighting and linting for SpASM - the multimedia/system programming language for audio, video, LLM and system programming",
+  "version": "1.0.0",
+  "publisher": "MartinAlejandroOviedo",
+  "license": "MIT",
+  "icon": "icons/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nutoysaudio-code/spasm-vscode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nutoysaudio-code/spasm-vscode/issues"
+  },
+  "homepage": "https://github.com/nutoysaudio-code/spasm-vscode#readme",
+  "keywords": [
+    "spasm",
+    "assembly",
+    "multimedia",
+    "audio",
+    "video",
+    "dsp",
+    "system programming",
+    "llm",
+    "programming languages"
+  ],
+  "categories": [
+    "Programming Languages"
+  ],
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "activationEvents": [
+    "onLanguage:spasm"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "spasm",
+        "aliases": ["SpASM", "spasm"],
+        "extensions": [".spasm"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "spasm",
+        "scopeName": "source.spasm",
+        "path": "./syntax/spasm.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "type": "spasm",
+      "title": "SpASM",
+      "properties": {
+        "spasm-vscode.enableLinting": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable syntax linting"
+        },
+        "spasm-vscode.checkOmninumAOT": {
+          "type": "boolean",
+          "default": true,
+          "description": "Warn when omninum constructs are used (not supported in AOT compiler)"
+        },
+        "spasm-vscode.showDialectHints": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show hints about dialect (interpreter vs AOT)"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "spasm-vscode.checkSyntax",
+        "title": "SpASM: Check Syntax"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "spasm",
+        "path": "./snippets/spasm.code-snippets"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "spasm-vscode.checkSyntax",
+        "key": "f8",
+        "when": "editorLangId == spasm"
+      }
+    ],
+    "menus": {
+      "editor/lineContext": [
+        {
+          "command": "spasm-vscode.checkSyntax",
+          "when": "editorLangId == spasm"
+        }
+      ]
+    },
+    "files": [
+      {
+        "label": "README.md",
+        "path": "./README.md"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "echo \"Nothing to compile\" && echo \"Extension is pure JavaScript\"",
+    "watch": "echo \"Watching for changes...\"",
+    "test": "echo \"No tests\" && exit 0"
+  }
+}

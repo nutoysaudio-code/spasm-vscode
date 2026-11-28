@@ -1,0 +1,40 @@
+{
+  "comments": {
+    "lineComment": "//",
+    "blockComment": ["/*", "*/"]
+  },
+  "brackets": [
+    { "open": "{", "close": "}", "openCharacter": "{", "closeCharacter": "}" },
+    { "open": "[", "close": "]", "openCharacter": "[", "closeCharacter": "]" },
+    { "open": "(", "close": ")", "openCharacter": "(", "closeCharacter": ")" }
+  ],
+  "autoClosingBrackets": {
+    "enabled": true,
+    "delimiters": "{}[]"
+  },
+  "autoClosingQuotes": {
+    "enabled": true,
+    "strings": ["\"", "'", "`"]
+  },
+  "surroundingPairs": [
+    { "open": "{", "close": "}" },
+    { "open": "[", "close": "]" },
+    { "open": "(", "close": ")" },
+    { "open": "\"", "close": "\"" },
+    { "open": "'", "close": "'" }
+  ],
+  "foldingStrategy": "indentation",
+  "foldingRules": {
+    "offSide": true,
+    "markers": {
+      "start": { "value": "// <fold>", "caret": true },
+      "end": { "value": "// </fold>", "caret": true }
+    }
+  },
+  "wordPattern": "(\\b[A-Za-z_][A-Za-z0-9_]*\\b)|(\"[^\"]*\"|'[^']*'|`[^`]*`)|(?:\\b(0[xX][0-9a-fA-F]+|0[oO][0-7]+|0[bB][01]+|(?:(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][-+]?\\d+)?)\\b))",
+  "endingPatterns": [
+    {
+      "pattern": "\\bend;|\\}$"
+    }
+  ]
+}

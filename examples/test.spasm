@@ -1,0 +1,32 @@
+// Ejemplo de programa SpASM para probar la extensión
+// Este archivo demuestra ambos dialectos
+
+programa "test_program"
+
+// Constantes
+const PI = 3.14159;
+const MAX_COUNT = 100;
+
+// Función de suma
+func suma(a, b) {
+    return a + b;
+}
+
+// Función principal
+main {
+    let counter = 0;
+    
+    while (counter < MAX_COUNT) {
+        print_int(counter);
+        assign counter = counter + 1;
+    }
+    
+    let result = suma(10, 20);
+    print_int(result);
+    
+    // Demostración de buffers
+    buf = buffer<256>();
+    print("Buffer creado");
+    
+    print("Programa finalizado");
+}
